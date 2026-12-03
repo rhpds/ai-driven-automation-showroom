@@ -2,14 +2,14 @@
 
 [NOTE]
 ====
-**Terminology Note**: Red Hat has recently updated its AI-powered services under new branding. Throughout Parts 1-3, you will see references to **Ansible Lightspeed** in job template and workflow names within Ansible Automation Platform. This technology is now called **Automation coding assistant** and supports multiple AI backends (Gemini, Red Hat AI, or IBM watsonx). The Lightspeed brand is now reserved for the **Red Hat Lightspeed** platform on console.redhat.com (formerly Red Hat Insights). The functionality is the same; only the names have changed. You will work with the new naming in Part 4.
+**Terminology Note**: The AI playbook-generation steps in this lab use the lab **LiteLLM** endpoint with the **Claude Sonnet** model. Some Ansible Automation Platform object names still include "Lightspeed" for historical reasons, such as *⚙️ Build Ansible Lightspeed Job Template* and *🧠 Lightspeed Remediation Playbook Generator*. Those are legacy labels only; no Ansible Lightspeed or WCA service is called.
 ====
 
 == Objective
 
 In this section, we will build the first workflow called the **AI Insights and Lightspeed prompt generation** workflow. This workflow will be triggered by Event-Driven Ansible (EDA) whenever an issue is detected in the system. Specifically, this demo is set up to respond to an Apache (httpd) service failure.
 
-This workflow will check the status of the Apache service, notify a Mattermost channel with details, ask Red Hat AI to analyze the incident, and finally create a new job template using the AI-generated prompt for Automation coding assistant.
+This workflow will check the status of the Apache service, notify a Mattermost channel with details, ask Red Hat AI to analyze the incident, and finally create a new job template using the AI-generated prompt for the AI playbook generator.
 
 == Learning Objectives
 
@@ -346,7 +346,7 @@ This is what real-world AIOps looks like! Imagine this in a production setting:
 💡 A ticket appears in your ITSM tool with:
 - Attached logs
 - Root Cause Analysis (RCA)
-- A prompt ready for Automation coding assistant to generate the fix
+- A prompt ready for the AI playbook generator
 
 And all of this *before anyone has even opened the ticket*.
 
@@ -367,7 +367,7 @@ You created a workflow that:
 
 * Notifies Mattermost
 
-* Prepares an Automation coding assistant prompt for automated playbook generation
+* Prepares a remediation prompt for automated playbook generation
 
 In the next step, we’ll use that prompt to fix Apache automatically!
 
