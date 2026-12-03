@@ -7,7 +7,7 @@
 
 == Objective
 
-In this section, we will build the first workflow called the **AI Insights and Prompt Generation** workflow. This workflow will be triggered by Event-Driven Ansible (EDA) whenever an issue is detected in the system. Specifically, this demo is set up to respond to an Apache (httpd) service failure.
+In this section, we will build the first workflow called the **AI Insights and Lightspeed prompt generation** workflow. This workflow will be triggered by Event-Driven Ansible (EDA) whenever an issue is detected in the system. Specifically, this demo is set up to respond to an Apache (httpd) service failure.
 
 This workflow will check the status of the Apache service, notify a Mattermost channel with details, ask Red Hat AI to analyze the incident, and finally create a new job template using the AI-generated prompt for the AI playbook generator.
 
@@ -153,7 +153,7 @@ image::create_workflow.png[create_workflow,300, link="_images/create_workflow.pn
 [options="header"]
 |===
 | Parameter | Value
-| Name | AI Insights and Prompt Generation
+| Name | AI Insights and Lightspeed prompt generation
 | Organization | Default
 | Extra Variables | Check **Prompt on Launch**
 |===
@@ -296,7 +296,7 @@ Before triggering the workflow, verify you have successfully created it:
 
 ✅ **Expected result:**
 
-* Workflow named "AI Insights and Prompt Generation" exists in Templates list
+* Workflow named "AI Insights and Lightspeed prompt generation" exists in Templates list
 * Workflow contains 4 nodes in sequence:
   1. ⚙️ Apache Service Status Check
   2. 🤖 RHEL AI: Analyze Incident
@@ -310,7 +310,7 @@ If your workflow matches this configuration, proceed to trigger it.
 == Trigger the Workflow
 
 [start=25]
-25. Before you break Apache, go to *Automation Decisions* → *Rulebook Activations* and confirm the *Web App* activation shows *Running*. This is the rulebook that listens for httpd errors on Kafka and launches *AI Insights and Prompt Generation*. If it is *Stopped* or *Failed*, enable it and wait until the status is *Running* before continuing — otherwise Break Apache will not trigger the workflow.
+25. Before you break Apache, go to *Automation Decisions* → *Rulebook Activations* and confirm the *Web App* activation shows *Running*. This is the rulebook that listens for httpd errors on Kafka and launches *AI Insights and Lightspeed prompt generation*. If it is *Stopped* or *Failed*, enable it and wait until the status is *Running* before continuing — otherwise Break Apache will not trigger the workflow.
 
 image::eda_trigger_capture.png[link="_images/eda_trigger_capture.png", window=blank]
 
